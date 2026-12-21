@@ -1,0 +1,50 @@
+/* Keep the open navigation usable on a phone in landscape. */
+@media (max-width:900px) {
+  #navigation.open {
+    max-height:calc(100vh - 84px);
+    max-height:calc(100svh - 84px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+}
+
+#checker .row { flex-wrap:wrap; gap:0 10px }
+#checker .row button { min-width:44px }
+#checkerHint, #imageHint, #readout {
+  font-size:0.95rem;
+  line-height:1.45;
+  color:#d1cee3;
+}
+#message {
+  margin:14px 0 6px;
+  font-size:max(1rem, 16px);
+  line-height:1.5;
+  border-color:#77738f;
+}
+#message[aria-invalid=true] { border-color:#ffb485 }
+#readout:not(:empty), .shortCheck {
+  background:#33275a;
+  border-left:3px solid var(--lav);
+  border-radius:6px;
+  color:#faf8ff;
+  padding:10px 14px;
+  margin:12px 0;
+}
+#entry:has([aria-invalid=true]) #readout:not(:empty) {
+  border-color:#ffb485;
+  background:#4a2a31;
+}
+#picker.over { background:#473474; outline:3px dashed var(--lav) }
+#answer .shortCheck p { margin:0; color:inherit }
+#answer .shortCheck button { color:#e8daff; min-height:44px; text-decoration:underline }
+#checker .restartCheck { width:100%; margin-top:24px }
+#checker .row button:hover:not(:disabled) { color:white; text-decoration:underline }
+
+@media (max-width:450px) {
+  #checker .panel { padding:16px }
+  #checker .row label { font-size:18px }
+  #checker .row button { font-size:15px }
+  #checker small { font-size:14px }
+  #answer h2 { font-size:clamp(28px,8vw,36px) }
+  #message { padding:12px }
+}

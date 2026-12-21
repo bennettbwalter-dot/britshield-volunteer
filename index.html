@@ -10,7 +10,7 @@
 <div class="storyStage">
 <header><div class="wrap bar">
 <a href="#top" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 46"><path fill="#a675ff" d="M20 1Q29 6 39 7v12Q39 36 20 45 1 36 1 19V7Q11 6 20 1Z"/><path fill="#7241ed" d="M20 1Q29 6 39 7v12Q39 36 20 45Z"/><path d="m10 21 7 7 13-14" stroke="white" stroke-width="4.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>BritShield</a>
-<nav id="navigation" aria-label="Main"><a class="current" href="#storyReader" aria-haspopup="dialog">Read story</a><a href="#library">Scam library</a><a href="#privacy">Privacy</a><a href="#android">Testing guide</a><a href="#questions">FAQs</a></nav>
+<nav id="navigation" aria-label="Main"><a class="current" href="#storyReader" aria-haspopup="dialog">Read story</a><a href="#library">Scam library</a><a href="#privacy">Privacy</a><a href="#android">Get the app</a><a href="#questions">FAQs</a></nav>
 <a href="#checker" class="button download jumpcheck">Check a message <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button id="toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 <h1 class="srStory">Inside a phone scam. Emma’s story.</h1>
 <div class="storyLayers" aria-hidden="true">
@@ -57,7 +57,7 @@
 <div><div class="kicker"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M6 12h12"/></svg>How it works</div><h2>Unsure about<br> a message?</h2>
 <ol><li><strong>Paste it or add a screenshot</strong><p>Leave out personal details, passwords and codes. Crop images to a single message.</p></li><li><strong>Look at the warning signs</strong><p>BritShield explains which words or requests could put you at risk.</p></li><li><strong>Check the sender independently</strong><p>Use a number you already trust. Even an ordinary-looking message could be a scam.</p></li></ol></div>
 <div class="panel">
-<div id="entry"><strong>Volunteer test · Use fictional examples only</strong><div class="row"><label for="message">Your message</label><button class="quiet" id="example">Use an example</button></div>
+<div id="entry"><strong>Website practice · Use fictional examples only</strong><div class="row"><label for="message">Your message</label><button class="quiet" id="example">Use an example</button></div>
 <textarea autocomplete="off" spellcheck="false" autocapitalize="off" id="message" rows="5" placeholder="Paste the message here…"></textarea>
 <input id="shot" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 <div class="row"><button id="picker"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM4 17l6-6 5 5 3-3 3 3M15 8a1 1 0 1 0 .01 0"/></svg>Add screenshot</button><button id="wipe" class="quiet">Clear</button></div>
@@ -74,8 +74,30 @@
 <section class="wrap section split" id="privacy">
 <div class="privacyArt" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg></div>
 <div><div class="kicker"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3ZM8 12l3 3 5-6"/></svg>Your privacy</div><h2>Your messages<br>stay yours.</h2><p class="sub">The checker reads text and screenshots on this device. There’s no account, tracking pixel or message upload. Close this page or press Clear to remove your input.</p>
-<p class="sub">Checking a message here never sends it to a reviewer. The website host may log visits, including IP addresses. This test does not collect contributions.</p></div></section>
-<section class="wrap" id="android"><div class="app"><div><div class="kicker">Volunteer website test</div><h2>Try BritShield on your phone.</h2><p>Use fictional examples only. No download or sign-up is needed.</p></div><button class="button light" id="get">What to test</button></div></section>
+<p class="sub">Checking a message here never sends it to a reviewer. The website host may log visits, including IP addresses. Only the separate private pilot accepts contributions.</p></div></section>
+<section class="wrap" id="android">
+<div class="kicker">Volunteer pilot · Version 0.14</div>
+<h2>Get BritShield</h2>
+<p class="sub">The public checker is for practice. To contribute, you need a private invitation from your organiser. Never forward it or use a link from someone you don’t know.</p>
+<div class="pilotOptions">
+<div><h3>Android 11 or later</h3>
+<p>Tap the private link your organiser sent you and choose <strong>Download Android pilot</strong>. You can also paste that same link here to open your invitation.</p>
+<label for="privateLink">Private invitation link</label>
+<input id="privateLink" type="password" maxlength="220" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your invitation here">
+<button class="button primary" type="button" id="openInvite">Open my invitation</button>
+<p id="inviteError" role="alert"></p>
+<p>Use the signed Volunteer app. If your phone blocks installation, keep your protections on and use the browser instead.</p>
+<details><summary>Check the installer</summary><p>BritShield Volunteer 0.14 · APK SHA-256</p><code>64a4c9c871d252d983c3954800f69e754e16f06b5b3153f8944a91886bee38e5</code></details></div>
+<div><h3>iPhone or browser</h3><p>Open your private invitation in Safari or Chrome. Choose <strong>Use in browser</strong>. No installation needed.</p>
+<h3>When can I send?</h3><p>Your organiser opens a session for up to one hour. You can use mobile data or any Wi-Fi. Ask for a fresh link when the session ends.</p></div>
+</div>
+<h3>Send one reviewed copy</h3>
+<ol><li><strong>Check with your bank first</strong><p>Use a message you confirmed independently. Leave out names, numbers, links, passwords and security codes. Skip screenshots.</p></li>
+<li><strong>Review what will be shared</strong><p>Choose Contribute a genuine bank message. Check the filtered wording, bank, channel, confirmation method and result. Only consent if you are happy to share this copy with the organiser under your volunteer code.</p></li>
+<li><strong>Send and wait for a reference</strong><p>In the app, choose Send to remote pilot and paste the full private link, including the # part. In the browser, choose Send reviewed copy. Confirm the destination. If there’s no receipt, check with your organiser before retrying.</p></li></ol>
+<p>Participation is optional. Up to ten distinct patterns can be kept per volunteer. Ask the organiser to withdraw your code and remove your copies at any time. Cloudflare relays the encrypted copy and can see connection details. The organiser can read your reviewed copy. The public website receives no submissions.</p>
+<button class="button outline" id="get">Try the website without joining</button>
+</section>
 <section class="wrap section split" id="questions">
 <div><div class="kicker"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M3 5q0-2 2-2h14q2 0 2 2v11q0 2-2 2H9l-6 4ZM8 9h8m-8 4h5"/></svg>FAQs</div><h2>Good to know.</h2></div>
 <div class="faq">

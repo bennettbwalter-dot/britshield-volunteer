@@ -114,3 +114,21 @@ for(const b of $('chips').children)b.onclick=()=>{
  for(const item of $('chips').children)item.setAttribute('aria-pressed',String(item===b));render()
 };
 $('more').onclick=()=>{limit+=6;render()};render();
+
+// The invitation stays in memory. The fragment is never sent to the public host.
+(()=>{
+ const field=$('privateLink'),error=$('inviteError');
+ field.addEventListener('paste',e=>e.stopPropagation());
+ field.oninput=()=>error.textContent='';
+ window.addEventListener('pagehide',()=>{field.value=''});
+ $('openInvite').onclick=()=>{
+  const raw=field.value.trim();
+  field.value='';
+  if(!/^https:\/\/[a-z0-9-]{1,63}\.trycloudflare\.com\/i\/[a-zA-Z0-9_-]{32}#V(?:0[1-9]|10)\.[A-Za-z0-9_-]{22}$/.test(raw)){
+   error.textContent='Use the full private link, including the # part. Ask your organiser if you need a new one.';
+   field.focus();return;
+  }
+  if(confirm('Open volunteer '+raw.split('#')[1].slice(0,3)+' at '+new URL(raw).hostname+'? Only continue if you confirmed this link with your organiser.'))location.assign(raw);
+ };
+ field.onkeydown=e=>{if(e.key==='Enter')$('openInvite').click()};
+})();

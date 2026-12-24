@@ -109,8 +109,8 @@ function pause(){
 function schedule(){
  const ms=remaining||scenes[i].length*1000;remaining=0;until=performance.now()+ms;
  timer=setTimeout(()=>{
-  if(i===scenes.length-1){pause();remaining=0;snap();update();return}
-  show(i+1);schedule();
+  show((i+1)%scenes.length);
+  schedule();
  },ms);update();
 }
 function change(n){pause();remaining=0;show(n);update()}

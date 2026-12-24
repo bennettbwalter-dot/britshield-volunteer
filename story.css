@@ -301,3 +301,5 @@ body{container-type:inline-size}
  #story .phone,#story #zoom{font-size:8.8px;top:43%}
  #story .intro h1{margin-top:.3rem}
 }
+
+@media(max-width:1000px){#story .transport{display:none}}

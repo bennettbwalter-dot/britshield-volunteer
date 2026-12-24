@@ -85,9 +85,6 @@ function show(n,announce=true){
  el('zoom').setAttribute('aria-label','Read phone in large text. Example '+(i+1)+' of 5.');
  el('part').textContent=(i+1)+' of '+scenes.length;el('screen').innerHTML=phone[s.phone];
  el('rail').style.width=(i+1)*100/scenes.length+'%';
- el('prev').disabled=i===0;el('next').innerHTML=i===scenes.length-1?'Restart':'Next'+icon('arrow');
- el('next').setAttribute('aria-label',i===scenes.length-1?'Restart story':'Next scene');
- el('prev').setAttribute('aria-label','Previous scene');
  if(announce&&!playing)el('announce').textContent='Scene '+(i+1)+'. '+s.heading+' '+s.line+' '+s.quote;
  reveal(s,prev);
  const keep=++token;
@@ -95,8 +92,8 @@ function show(n,announce=true){
 }
 function update(){
  const b=el('run');
- b.innerHTML=playing?icon('pause')+'Pause':icon('play')+(remaining?'Resume':i===scenes.length-1?'Replay':'Play story');
- const label=playing?'Pause':remaining?'Resume':i===scenes.length-1?'Replay':'Play';
+ b.innerHTML=playing?icon('pause')+'Pause':icon('play')+(remaining?'Resume':'Play story');
+ const label=playing?'Pause':remaining?'Resume':'Play';
  quick.innerHTML=icon(playing?'pause':'play')+label;
  quick.setAttribute('aria-label',label+' story');
 }
@@ -113,9 +110,6 @@ function schedule(){
   schedule();
  },ms);update();
 }
-function change(n){pause();remaining=0;show(n);update()}
-el('next').onclick=()=>change((i+1)%scenes.length);
-el('prev').onclick=()=>change(Math.max(0,i-1));
 function toggleStory(event){
  if(playing){pause();snap();return}
  const stage=document.querySelector('.stage');
@@ -123,7 +117,7 @@ function toggleStory(event){
   stage.scrollIntoView({block:'start',behavior:'instant'});
  }
  playing=true;
- if(!remaining&&i===scenes.length-1)show(0);else if(!remaining)show(i,false);
+ if(!remaining)show(i,false);
  else for(const a of playingMotion)a.play();
  schedule();
 };
@@ -179,7 +173,7 @@ function followLink(){
 window.addEventListener('hashchange',followLink);
 const chapter=/^#scene-([1-5])$/.exec(location.hash);
 // Start once on mobile entry. Never move focus or scroll the visitor to the player.
-playing=small.matches&&!reduce.matches&&!document.hidden&&['','#top','#story'].includes(location.hash);
+playing=!reduce.matches&&!document.hidden&&['','#top','#story'].includes(location.hash);
 show(chapter?Number(chapter[1])-1:0,false);
 if(playing)schedule();else update();
 if('IntersectionObserver' in window){

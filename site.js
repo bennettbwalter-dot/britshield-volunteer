@@ -1,23 +1,3 @@
-const nav=$('navigation');
-function menu(v){
- nav.classList.toggle('open',v);
- $('toggle').setAttribute('aria-expanded',String(v));
- if(v)nav.querySelector('a')?.focus({preventScroll:true});
-}
-$('toggle').onclick=()=>menu(!nav.classList.contains('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('#toggle'))menu(false)});
-document.addEventListener('focusin',e=>{
- if(nav.classList.contains('open')&&!e.target.closest('header'))menu(false);
-});
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&nav.classList.contains('open')){
-  menu(false);
-  $('toggle').focus();
- }
-});
-matchMedia('(max-width:900px)').addEventListener('change',()=>menu(false));
-$('get').onclick=()=>$('info').showModal();
-$('close').onclick=()=>$('info').close();
 function focusMessage(){
  msg.focus({preventScroll:true});
  $('entry').scrollIntoView({block:'start',behavior:'instant'});
@@ -88,13 +68,6 @@ function showExample(text=sample){
  readout.textContent='Fictional example. Choose Check message to see the warning signs.';$('checkNow').focus();return true
 }
 $('example').onclick=()=>showExample();
-const storyEmail='Refund available. We can recover your £480 today. Pay a £25 release fee to receive your refund. Release funds';
-$('try').onclick=()=>{
- if(!showExample(storyEmail))return;
- $('checkNow').click();
- out.prepend(el('small','Emma’s fictional email · '+storyEmail));
- $('result').scrollIntoView({block:'start',behavior:'instant'});
-};
 let limit=3,category='All';
 function render(){
  const terms=normal($('search').value).split(' ');

@@ -8,7 +8,7 @@
 <link rel="preload" href="story/door.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="site.css?v=emma1">
 <link rel="stylesheet" href="checker-ux.css">
-<link rel="stylesheet" href="story.css?v=emma1">
+<link rel="stylesheet" href="story.css?v=emma2">
 </head>
 <body id="top">
 <a href="#checker" class="skip">Skip to the checker</a>
@@ -47,6 +47,10 @@
 <div class="stage">
 <div id="film" aria-hidden="true"><div id="picture"></div><div id="nextPicture"></div><div id="tiles"></div><div id="rim"></div></div>
 <div class="shade"></div>
+<div class="filmControls" hidden>
+<span id="filmCaption" aria-hidden="true"></span>
+<button id="filmToggle" type="button" aria-controls="film"><svg><use href="#play"/></svg>Play</button>
+</div>
 <div class="phone" id="handset" aria-hidden="true">
 <div class="glass">
 <div class="system"><b id="time"></b><i></i><span><svg viewBox="0 0 50 16"><path d="M2 13v-2m5 2V8m5 5V5m5 8V2" stroke-width="3"/><rect x="25" y="2" rx="3" width="21" height="12"/><path d="M29 8h12" stroke-width="6"/></svg></span></div>
@@ -584,6 +588,6 @@ https://github.com/tesseract-ocr/tessdata_fast
 
 /** @license zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License */
 </script>
-<script src="checker.js"></script><script src="site.js?v=emma1"></script><script src="story.js?v=emma1"></script>
+<script src="checker.js"></script><script src="site.js?v=emma1"></script><script src="story.js?v=emma2"></script>
 </body></html>
 

@@ -13,6 +13,9 @@ const scenes=[
  {src:'cafe.png',time:'08:24',heading:'Emma hangs up and calls her bank.',line:'She keeps the code private. Because she entered her card details, she rings the number on her card straight away.',quote:'Get trusted help — Hang up first.',tip:'If you shared details or sent money, contact your bank immediately using its official app or the number on your card. You don’t have to deal with it alone.',phone:'help',focus:[50,78],length:14}
 ];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width: 1000px)');
+const quick=el('filmToggle');
+quick.parentElement.hidden=false;
+const captions=['“I’m calling from your bank.”','It began with a £1.49 parcel text.','He keeps Emma on the line.','He says “cancel”. The text says “approve”.','Emma hangs up and calls her bank.'];
 // Keep the controls fixed while captions of different lengths take turns.
 el('captionSizer').innerHTML=scenes.map(s=>'<div><h2>'+s.heading+'</h2><p>'+s.line+'</p></div>').join('');
 const film=el('film'),base=el('picture'),incoming=el('nextPicture'),tiles=el('tiles'),rim=el('rim');
@@ -77,6 +80,7 @@ function reveal(s,previous){
 function snap(){clearFx();bg(base,scenes[i])}
 function show(n,announce=true){
  const prev=announce?i:null;i=n;const s=scenes[i];
+ el('filmCaption').textContent=captions[i];
  el('time').textContent=s.time;el('title').textContent=s.heading;el('line').textContent=s.line;
  el('zoom').setAttribute('aria-label','Read phone in large text. Example '+(i+1)+' of 5.');
  el('part').textContent=(i+1)+' of '+scenes.length;el('screen').innerHTML=phone[s.phone];
@@ -92,6 +96,9 @@ function show(n,announce=true){
 function update(){
  const b=el('run');
  b.innerHTML=playing?icon('pause')+'Pause':icon('play')+(remaining?'Resume':i===scenes.length-1?'Replay':'Play story');
+ const label=playing?'Pause':remaining?'Resume':i===scenes.length-1?'Replay':'Play';
+ quick.innerHTML=icon(playing?'pause':'play')+label;
+ quick.setAttribute('aria-label',label+' story');
 }
 function pause(){
  if(!playing)return;
@@ -109,10 +116,10 @@ function schedule(){
 function change(n){pause();remaining=0;show(n);update()}
 el('next').onclick=()=>change((i+1)%scenes.length);
 el('prev').onclick=()=>change(Math.max(0,i-1));
-el('run').onclick=()=>{
+function toggleStory(event){
  if(playing){pause();snap();return}
  const stage=document.querySelector('.stage');
- if(small.matches&&innerHeight>stage.offsetHeight+150&&el('line').getBoundingClientRect().bottom>innerHeight){
+ if(event.currentTarget===el('run')&&small.matches&&innerHeight>stage.offsetHeight+150&&el('line').getBoundingClientRect().bottom>innerHeight){
   stage.scrollIntoView({block:'start',behavior:'instant'});
  }
  playing=true;
@@ -120,8 +127,9 @@ el('run').onclick=()=>{
  else for(const a of playingMotion)a.play();
  schedule();
 };
+quick.onclick=el('run').onclick=toggleStory;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-document.addEventListener('focusin',e=>{if(playing&&e.target!==el('run'))pause()});
+document.addEventListener('focusin',e=>{if(playing&&e.target!==el('run')&&e.target!==quick)pause()});
 document.addEventListener('keydown',e=>{if(playing&&e.key==='Escape'){pause();snap()}});
 window.addEventListener('pagehide',pause);
 reduce.addEventListener('change',()=>{pause();snap()});
@@ -170,7 +178,16 @@ function followLink(){
 }
 window.addEventListener('hashchange',followLink);
 const chapter=/^#scene-([1-5])$/.exec(location.hash);
-show(chapter?Number(chapter[1])-1:0,false);update();
+// Start once on mobile entry. Never move focus or scroll the visitor to the player.
+playing=small.matches&&!reduce.matches&&!document.hidden&&['','#top','#story'].includes(location.hash);
+show(chapter?Number(chapter[1])-1:0,false);
+if(playing)schedule();else update();
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting&&playing)pause();
+ });
+ observer.observe(el('story'));
+}
 if(chapter&&small.matches)requestAnimationFrame(()=>document.querySelector('.stage').scrollIntoView({block:'start'}));
 
 followLink();

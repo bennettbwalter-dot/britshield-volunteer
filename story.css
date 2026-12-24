@@ -262,3 +262,42 @@ body{container-type:inline-size}
 #story:focus,#checker:focus{outline:none}
 #story dialog{color-scheme:light}
 #story dialog :focus-visible{outline-color:#4b25ae}
+.filmControls{display:none}
+@media(max-width:1000px){
+ #story .intro{display:contents}
+ #story .intro h1{margin:1rem var(--edge) 0}
+ #story .intro>p{margin:.6em var(--edge) .35em}
+ #story .actions,#story .trust{order:1;margin-inline:var(--edge);pointer-events:auto}
+ #story .actions{margin-top:.9rem}
+ #story .trust{margin-bottom:1.25rem}
+ #story .stage{margin-top:0}
+ #story .filmControls{display:flex;flex-direction:column;align-items:start;justify-content:end;position:absolute;inset:0 auto 0 0;width:51%;padding:0 0 6px var(--edge);gap:.65rem;background:linear-gradient(0deg,#0b0919 0%,#0b0919bb 26%,transparent 56%);mask-image:linear-gradient(90deg,black 96%,transparent)}
+ #story #filmCaption{font:1.12rem/1.22 SceneManrope,sans-serif;text-shadow:0 1px 4px #090619;max-width:95%;text-wrap:balance}
+ #story #filmToggle{pointer-events:auto;min-height:46px;padding:.5rem .85rem;font-size:1rem;background:#181329ed;border:1px solid #c4acff;border-radius:2rem;gap:.4rem}
+ #story #filmToggle svg{width:1em}
+ #story #filmToggle:hover{background:#332952}
+}
+@media(max-width:365px){
+ #story .intro>p{font-size:1.06rem}
+ #story #filmCaption{font-size:1rem}
+}
+@container (max-width:19rem){
+ #story #filmCaption{display:none}
+ #story #filmToggle{font-size:1rem;padding:.35rem;max-width:95%;overflow-wrap:anywhere}
+ #story #filmToggle svg{display:none}
+}
+@media(max-width:1000px) and (min-width:640px) and (max-height:520px){
+ #story .hero{display:grid;grid-template-columns:47% 53%;align-items:center}
+ #story .stage{grid-area:1 / 2 / 5 / 3;align-self:start;height:clamp(285px,calc(100svh - 64px),360px)}
+ #story .phone,#story #zoom{font-size:clamp(8.3px,calc(3.5svh - 4px),10.5px);right:3%;top:43%}
+ #story .intro h1{font-size:2rem}
+ #story .intro>p{font-size:1rem}
+ #story .actions>*{width:100%}
+ #story .filmControls{padding-left:12px}
+ #story #filmCaption{font-size:1rem}
+}
+@media(max-width:580px) and (max-height:625px){
+ #story .stage{height:296px}
+ #story .phone,#story #zoom{font-size:8.8px;top:43%}
+ #story .intro h1{margin-top:.3rem}
+}
